@@ -7,6 +7,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -14,8 +15,8 @@ import feedparser
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "rss" / "feeds.json").read_text(encoding="utf-8"))
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+BOT_TOKEN = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+CHAT_ID = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
 if not BOT_TOKEN or not CHAT_ID:
     raise SystemExit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment secret.")
 
@@ -49,10 +50,15 @@ def telegram_send(message):
     url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage"
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
     request = urllib.request.Request(url, data=data, method="POST")
-    with urllib.request.urlopen(request, timeout=25) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # Telegram's response body is safe to log; never print the bot token.
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Telegram sendMessage failed (HTTP {exc.code}): {detail}") from None
     if not result.get("ok"):
-        raise RuntimeError("Telegram API rejected the message.")
+        raise RuntimeError(f"Telegram API rejected the message: {result.get('description', 'unknown error')}")
 
 def main():
     now = datetime.now(timezone.utc)
