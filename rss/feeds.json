@@ -1,0 +1,73 @@
+{
+  "timezone": "Asia/Dhaka",
+  "hours_lookback": 24,
+  "items_per_topic": 2,
+  "topics": [
+    {
+      "name": "টেক ও টেকনোলজি",
+      "feeds": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/feed/"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/rss/index.xml"
+        },
+        {
+          "name": "BBC Technology",
+          "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
+        }
+      ]
+    },
+    {
+      "name": "হ্যাকার নিউজ",
+      "feeds": [
+        {
+          "name": "Hacker News",
+          "url": "https://hnrss.org/frontpage"
+        }
+      ]
+    },
+    {
+      "name": "এআই নিউজ",
+      "feeds": [
+        {
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/feed.xml"
+        },
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/feed/"
+        }
+      ]
+    },
+    {
+      "name": "ফাইন্যান্স",
+      "feeds": [
+        {
+          "name": "CNBC Finance",
+          "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html"
+        }
+      ]
+    },
+    {
+      "name": "স্পোর্টস",
+      "feeds": [
+        {
+          "name": "BBC Sport",
+          "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+        }
+      ]
+    },
+    {
+      "name": "এন্টারটেইনমেন্ট",
+      "feeds": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/feed/"
+        }
+      ]
+    }
+  ]
+}
